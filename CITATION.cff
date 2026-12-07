@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Lagos Business Spatial Intelligence"
+version: 0.1.0
+date-released: 2026-12-07
+type: software
+license: MIT
+abstract: "Reproducible spatial analysis of OpenStreetMap business locations in Lagos State, Nigeria."
+authors:
+  - name: "Lagos Business Spatial Intelligence contributors"
+
