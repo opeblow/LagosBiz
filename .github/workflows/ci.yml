@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - uses: astral-sh/setup-uv@v5
-      - run: uv sync --extra dev
+      - run: uv sync --extra dev --extra maps
       - run: uv run ruff check .
       - run: uv run mypy src/lagos_spatial
       - run: uv run pytest
