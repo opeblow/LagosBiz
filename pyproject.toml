@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lagos-business-spatial-intelligence"
+version = "0.1.0"
+description = "Reproducible spatial analysis of OSM business locations in Lagos State, Nigeria"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Lagos Business Spatial Intelligence contributors" }]
+dependencies = [
+  "geopandas>=0.14", "matplotlib>=3.8", "numpy>=1.26", "pandas>=2.1,<3.0",
+  "pyproj>=3.6", "PyYAML>=6.0", "scikit-learn>=1.4", "shapely>=2.0", "requests>=2.31"
+]
+
+[project.optional-dependencies]
+osm = ["osmnx>=2.0"]
+maps = ["folium>=0.17"]
+dev = ["pytest>=8.0", "ruff>=0.8", "mypy>=1.13"]
+
+[project.scripts]
+lagos-spatial = "lagos_spatial.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lagos_spatial"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+  ".venv", ".venv/**", ".uv-cache", ".uv-cache/**", ".mypy_cache", ".mypy_cache/**",
+  ".ruff_cache", ".ruff_cache/**", "build", "build/**", "dist", "dist/**",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv", ".uv-cache", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+strict = true
+
