@@ -1,0 +1,9 @@
+# OSM tagging is volunteered and uneven; these are operational tag groupings,
+# not a claim that each category has comparable completeness.
+bank: {amenity: [bank, atm]}
+restaurant: {amenity: [restaurant, fast_food, cafe]}
+supermarket: {shop: [supermarket, convenience]}
+pharmacy: {amenity: [pharmacy]}
+hotel: {tourism: [hotel, guest_house, motel]}
+other_commercial: {shop: [department_store, mall, clothes, bakery, hairdresser, electronics]}
+
