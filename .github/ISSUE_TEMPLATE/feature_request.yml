@@ -1,0 +1,12 @@
+name: Research or software proposal
+description: Suggest a focused improvement
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: Problem or research need }
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes: { label: Proposed change and validation }
+    validations: { required: true }
+
