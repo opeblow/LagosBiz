@@ -10,6 +10,12 @@ __pycache__/
 cache/
 dist/
 build/
+node_modules/
+.npm-cache/
+web/dist/
+web/.wrangler/
+web/.wrangler-home/
+web/.dev.vars*
 data/raw/*
 data/interim/*
 data/processed/*
