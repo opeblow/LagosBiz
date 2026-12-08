@@ -15,6 +15,7 @@
 - [The product and how it helps](#the-product-and-how-it-helps)
 - [Who it is for](#who-it-is-for)
 - [How the system works](#how-the-system-works)
+- [LagosBiz Atlas web product](#lagosbiz-atlas-web-product)
 - [Architecture diagram](#architecture-diagram)
 - [How it was built](#how-it-was-built)
 - [Where the data comes from](#where-the-data-comes-from)
@@ -68,6 +69,57 @@ flowchart LR
 ```
 
 The stages are available through the `lagos-spatial` CLI: `check-environment`, `download-data`, `validate-data`, `evaluate`, `train`, `report`, and `generate-maps`. See [the methods documentation](docs/methodology/METHODS.md) for detailed methodological choices.
+
+## LagosBiz Atlas web product
+
+The research workflow now powers a public-facing product, **LagosBiz Atlas**. The
+web application gives people a polished way to explore mapped business locations,
+filter by business type, compare spatial clusters, inspect mapped-density cells, and
+read how the model reached its assignments. The AI/ML engine is the repository's
+real K-Means spatial model; it is explainable unsupervised clustering, not a
+generative chatbot or a demand forecast.
+
+The React and TypeScript frontend is served as Cloudflare Worker static assets. Its
+same-origin, read-only API is connected to Cloudflare D1, seeded from the documented
+748-feature OSM snapshot. API responses use edge caching, indexed D1 queries, input
+validation, and bounded keyset pagination. The D1 session interface can use Cloudflare
+read replicas. See the [web app setup and deployment guide](web/README.md) for local
+development, the data schema, API routes, Cloudflare deployment, and scaling limits.
+
+### Landing page
+
+![LagosBiz Atlas landing page](web/docs/screenshots/atlas-landing.png)
+
+The homepage introduces the location-pattern problem, real snapshot counts, the
+interactive map, and what K-Means can responsibly say.
+
+### Business explorer
+
+![LagosBiz Atlas business explorer](web/docs/screenshots/atlas-explore.png)
+
+The explorer draws the Lagos boundary and real mapped features, with category and
+cluster filters, cluster or density layers, a business mix, and OSM attribution.
+
+### AI pattern analysis
+
+![LagosBiz Atlas pattern analysis](web/docs/screenshots/atlas-patterns.png)
+
+The patterns page connects K-Means assignments to cluster size, centroid location,
+silhouette and resampling checks, with clear limits on interpretation.
+
+### Method and data provenance
+
+![LagosBiz Atlas methodology page](web/docs/screenshots/atlas-method.png)
+
+The method page explains coordinate projection, the distance-based model, metric
+tradeoffs, the dated snapshot, and ODbL attribution.
+
+### Responsive mobile landing page
+
+![LagosBiz Atlas mobile landing page](web/docs/screenshots/atlas-mobile.png)
+
+The mobile view adapts the same ivory, charcoal, and saffron visual system for a
+narrow screen; browser checks verify no horizontal overflow at 390 px.
 
 ## Architecture diagram
 
