@@ -1,6 +1,8 @@
 # Limitations and interpretation
 
-- No empirical results are reported until a real boundary and business extract are processed.
+- The included 7 December 2026 OSM snapshot has been processed and evaluated. Those
+  measurements describe one mapped-data snapshot and do not establish complete
+  coverage, independent validity, or current conditions.
 - OSM business coverage, category tags, names, and geometries vary by neighborhood and
   mapper activity. Missing map features do not prove that businesses are absent.
 - The default boundary is community-mapped OSM, not a legal administrative definition.
